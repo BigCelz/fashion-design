@@ -84,9 +84,9 @@ export default function Home() {
   return (
     <main className="bg-[#0a0a08] text-white overflow-x-hidden">
       {/* ── HERO ── */}
-      <section className="relative h-[calc(100vh-5rem)] w-full overflow-hidden">
+      <section className="relative h-[calc(100vh-5rem)] w-full overflow-hidden"> 
         {/* image stack */}
-        <div ref={slideRef} className="absolute inset-0" data-aos="fade-left" data-aos-delay="100">
+        <div ref={slideRef} className="absolute inset-0" data-aos="fade-left" data-aos-duration="1500"> 
           {heroSlides.map((s, i) => (
             <img
               key={i}
@@ -104,7 +104,7 @@ export default function Home() {
           ref={textRef}
           className="relative z-10 h-full flex flex-col justify-end pb-20 px-8 md:px-20"
           data-aos="fade-right"
-          data-aos-delay="100"
+          data-aos-duration="1500"
         >
           {heroSlides.map((s, i) => (
             <div
@@ -184,7 +184,7 @@ export default function Home() {
           {collection.map((item, i) => (
             <div key={i} className="group cursor-pointer">
               {/* image */}
-              <div className="relative overflow-hidden aspect-3/4 bg-[#111109] mb-4" data-aos="fade-up" data-aos-delay={i * 100}>
+              <div className="relative overflow-hidden aspect-3/4 bg-[#111109] mb-4" data-aos="fade-up"  data-aos-duration="1500">
                 <img
                   src={item.img}
                   alt={item.name}
@@ -231,17 +231,17 @@ export default function Home() {
           <span className="block font-['Jost'] text-[10px] tracking-[0.35em] uppercase text-yellow-500/60 mb-4">
             Our Identity
           </span>
-          <h2 className="font-['Public_Sans'] text-[clamp(1.6rem,3.5vw,2.8rem)] font-light leading-snug mb-6" data-aos="fade-up" data-aos-delay="100">
+          <h2 className="font-['Public_Sans'] text-[clamp(1.6rem,3.5vw,2.8rem)] font-light leading-snug mb-6" data-aos="fade-up"  data-aos-duration="1500">
             Dressing the man who honors his roots
           </h2>
-          <p className="font-['Public_Sans']  text-sm text-white/40 tracking-wide leading-relaxed max-w-md" data-aos="fade-up" data-aos-delay="100">
+          <p className="font-['Public_Sans']  text-sm text-white/40 tracking-wide leading-relaxed max-w-md" data-aos="fade-up"  data-aos-duration="1500">
             Joey is a Lagos-born atelier crafting native menswear that bridges
             cultural heritage with modern refinement. Every stitch carries
             intention. Every piece, an identity.
           </p>
         </div>
 
-        <div className="md:w-1/2 grid grid-cols-2 gap-3" data-aos="fade-left" data-aos-delay="200">
+        <div className="md:w-1/2 grid grid-cols-2 gap-3" data-aos="fade-left"  data-aos-duration="1500">
           {[
             { n: "150+", label: "Pieces crafted" },
             { n: "3", label: "Years of mastery" },
