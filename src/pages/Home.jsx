@@ -2,15 +2,21 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import ScrollToTop from "../components/ScrollToTop";
+import hero1 from "../assets/hero1.png";
+import hero3 from "../assets/hero3.png";
+import cloth1 from "../assets/cloth1.jpeg";
+import cloth2 from "../assets/cloth2.jpeg";
+import cloth3 from "../assets/cloth3.jpeg";
+import cloth4 from "../assets/cloth4.jpeg";
 
 const heroSlides = [
   {
-    img: "/src/assets/hero1.png",
+    img: hero1,
     heading: "For Men Who Don't Blend In.",
     sub: "Native menswear that speaks before you do.",
   },
   {
-    img: "/src/assets/hero3.png",
+    img: hero3,
     heading: "Not just native.",
     sub: "A statement of heritage, confidence, and style.",
   },
@@ -18,25 +24,25 @@ const heroSlides = [
 
 const collection = [
   {
-    img: "/src/assets/cloth1.jpeg",
+    img: cloth1,
     tag: "Senator",
     name: "Grand Ceremony",
     price: "₦185,000",
   },
   {
-    img: "/src/assets/cloth2.jpeg",
+    img: cloth2,
     tag: "Senator",
     name: "Refined Senator",
     price: "₦98,000",
   },
   {
-    img: "/src/assets/cloth3.jpeg",
+    img: cloth3,
     tag: "Kaftan",
     name: "Evening Kaftan",
     price: "₦120,000",
   },
   {
-    img: "/src/assets/cloth4.jpeg",
+    img: cloth4,
     tag: "Bespoke",
     name: "Bespoke Suit",
     price: "₦220,000",
