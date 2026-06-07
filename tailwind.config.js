@@ -11,6 +11,9 @@ export default {
           "100%": { transform: "translateX(-50%)" },
         },
       },
+      animation: {
+        marquee: "marquee 20s linear infinite",
+      },
     },
   },
 };

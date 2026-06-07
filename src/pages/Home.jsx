@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import ScrollToTop from "../components/ScrollToTop";
@@ -53,6 +53,7 @@ export default function Home() {
   const slideIndex = useRef(0);
   const slideRef = useRef(null);
   const textRef = useRef(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
     const el = slideRef.current;
@@ -70,6 +71,7 @@ export default function Home() {
       texts[current].classList.add("opacity-0", "translate-y-4");
 
       current = (current + 1) % imgs.length;
+      setCurrentSlide(current);
 
       imgs[current].classList.remove("opacity-0");
       imgs[current].classList.add("opacity-100");
@@ -84,9 +86,14 @@ export default function Home() {
   return (
     <main className="bg-[#0a0a08] text-white overflow-x-hidden">
       {/* ── HERO ── */}
-      <section className="relative h-[calc(100vh-5rem)] w-full overflow-hidden"> 
+      <section className="relative h-[calc(100vh-5rem)] w-full overflow-hidden">
         {/* image stack */}
-        <div ref={slideRef} className="absolute inset-0" data-aos="fade-left" data-aos-duration="1500"> 
+        <div
+          ref={slideRef}
+          className="absolute inset-0"
+          data-aos="fade-left"
+          data-aos-duration="1500"
+        >
           {heroSlides.map((s, i) => (
             <img
               key={i}
@@ -131,27 +138,27 @@ export default function Home() {
           ))}
         </div>
 
-        {/* slide counter */}
-        <div className="absolute bottom-20 right-8 md:right-20 z-10 flex flex-col gap-1.5">
+        {/* slide indicator dots */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
           {heroSlides.map((_, i) => (
             <div
               key={i}
-              className={`w-px transition-all duration-500 ${i === 0 ? "h-8 bg-yellow-500" : "h-3 bg-white/20"}`}
+              className={`h-0.5 w-8 transition-all duration-500 ${i === currentSlide ? "bg-yellow-500" : "bg-white/40"}`}
             />
           ))}
         </div>
       </section>
 
-      {/* ── MARQUEE ── */}
+      {/* ── Infinite Scroll ── */}
       <div className="border-y border-white/5 py-4 overflow-hidden whitespace-nowrap">
-        <div className="inline-flex animate-[marquee_20s_linear_infinite] gap-16">
-          {Array(6)
+        <div className="inline-flex gap-8 infinite-scroll">
+          {Array(2)
             .fill(["Agbada", "Senator", "Kaftan", "Bespoke Tailoring"])
             .flat()
             .map((t, i) => (
               <span
                 key={i}
-                className="text-[10px] tracking-[0.3em] uppercase text-white/20"
+                className="text-[14px] tracking-[0.3em] uppercase text-white/20"
               >
                 {t} <span className="text-yellow-500/40 mx-4">✦</span>
               </span>
@@ -164,15 +171,25 @@ export default function Home() {
         {/* header */}
         <div className="flex items-end justify-between mb-14">
           <div>
-            <span className="block  text-[10px] tracking-[0.35em] uppercase text-yellow-500/60 mb-3">
+            <span
+              className="block  text-[10px] tracking-[0.35em] uppercase text-yellow-500/60 mb-3"
+              data-aos="fade-right"
+              data-aos-duration="1500"
+            >
               Featured
             </span>
-            <h2 className="font-['Public_Sans'] text-[clamp(1.8rem,4vw,3rem)] font-light leading-tight">
+            <h2
+              className="font-['Public_Sans'] text-[clamp(1.8rem,4vw,3rem)] font-light leading-tight"
+              data-aos="fade-right"
+              data-aos-duration="1500"
+            >
               The Collection
             </h2>
           </div>
           <Link
             to="/collection"
+            data-aos="fade-left"
+            data-aos-duration="1500"
             className="hidden md:inline-flex items-center gap-2 font-['Jost'] text-[10px] tracking-[0.3em] uppercase text-white/40 hover:text-yellow-500 transition-colors duration-300"
           >
             View all <ArrowRight size={12} strokeWidth={1.5} />
@@ -184,7 +201,12 @@ export default function Home() {
           {collection.map((item, i) => (
             <div key={i} className="group cursor-pointer">
               {/* image */}
-              <div className="relative overflow-hidden aspect-3/4 bg-[#111109] mb-4" data-aos="fade-up"  data-aos-duration="1500">
+              <div
+                className="relative overflow-hidden aspect-3/4 bg-[#111109] mb-4"
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+                data-aos-duration="1500"
+              >
                 <img
                   src={item.img}
                   alt={item.name}
@@ -228,20 +250,36 @@ export default function Home() {
       {/* ── BRAND STATEMENT ── */}
       <section className="border-t border-white/5 px-8 md:px-20 py-24 flex flex-col md:flex-row md:items-center gap-10 md:gap-20">
         <div className="md:w-1/2">
-          <span className="block font-['Jost'] text-[10px] tracking-[0.35em] uppercase text-yellow-500/60 mb-4">
+          <span
+            className="block font-['Jost'] text-[10px] tracking-[0.35em] uppercase text-yellow-500/60 mb-4"
+            data-aos="fade-right"
+            data-aos-duration="1500"
+          >
             Our Identity
           </span>
-          <h2 className="font-['Public_Sans'] text-[clamp(1.6rem,3.5vw,2.8rem)] font-light leading-snug mb-6" data-aos="fade-up"  data-aos-duration="1500">
+          <h2
+            className="font-['Public_Sans'] text-[clamp(1.6rem,3.5vw,2.8rem)] font-light leading-snug mb-6"
+            data-aos="fade-right"
+            data-aos-duration="1500"
+          >
             Dressing the man who honors his roots
           </h2>
-          <p className="font-['Public_Sans']  text-sm text-white/40 tracking-wide leading-relaxed max-w-md" data-aos="fade-up"  data-aos-duration="1500">
+          <p
+            className="font-['Public_Sans']  text-sm text-white/40 tracking-wide leading-relaxed max-w-md"
+            data-aos="fade-right"
+            data-aos-duration="1500"
+          >
             Joey is a Lagos-born atelier crafting native menswear that bridges
             cultural heritage with modern refinement. Every stitch carries
             intention. Every piece, an identity.
           </p>
         </div>
 
-        <div className="md:w-1/2 grid grid-cols-2 gap-3" data-aos="fade-left"  data-aos-duration="1500">
+        <div
+          className="md:w-1/2 grid grid-cols-2 gap-3"
+          data-aos="fade-left"
+          data-aos-duration="1500"
+        >
           {[
             { n: "150+", label: "Pieces crafted" },
             { n: "3", label: "Years of mastery" },
