@@ -5,8 +5,8 @@ import { Link, useLocation } from "react-router-dom";
 const links = [
   { label: "Home", to: "/" },
   { label: "Collection", to: "/collection" },
-  { label: "Our Services", to: "/services" },
-  { label: "About Us", to: "/about" },
+  { label: "Services", to: "/services" },
+  { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -21,13 +21,13 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             to="/"
-            className="font-['Public_Sans'] text-yellow-500 text-[18px] font-light tracking-[0.15em] uppercase  z-50"
+            className="font-['Public_Sans'] text-yellow-500 text-[18px] font-light tracking-[0.15em] uppercase whitespace-nowrap  z-50"
           >
             Joey Sticthes
           </Link>
 
           {/* Desktop Links */}
-          <ul className="hidden md:flex gap-10 list-none m-0 p-0">
+          <ul className="hidden md:flex space-x-7 list-none m-0 p-0">
             {links.map(({ label, to }) => (
               <li key={to}>
                 <Link
@@ -68,7 +68,7 @@ export default function Navbar() {
           {/* Backdrop */}
           <div
             onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-30 bg-black/60 md:hidden"
+            className="fixed inset-0 z-30 bg-black/60 md:hidden backdrop-blur-sm"
           />
 
           {/* Drawer */}
